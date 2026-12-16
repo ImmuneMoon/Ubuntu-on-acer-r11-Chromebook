@@ -120,6 +120,8 @@ After that, it's time to use or make a live Ubuntu thumb drive, or an operating 
 ---
 
 ### **After bootable drive is ready,**  
+If you made it on a Windows PC, eject it there first: in File Explorer, right-click the drive, choose **Eject**, and wait for **Safe To Remove Hardware** before you unplug it.
+
 Turn off your Chromebook, plug it in to a power supply, then turn it back on. Hit  
 > **Ctrl + L**
 
