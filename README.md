@@ -12,21 +12,21 @@
 
 ## **Ubuntu-on-acer-r11-Chromebook**
 
-2 Years ago, I put Ubuntu on a chromebook, and didnt think to document the process besides a social media post. **So I'm doing it now**, lets make more old devices **reusable** and **reduce e-waste.**
+2 years ago, I put Ubuntu on a Chromebook, and didn't think to document the process besides a social media post. **So I'm doing it now**, let's make more old devices **reusable** and **reduce e-waste.**
 
 ---
 
-# **Installing Ubuntu on acer r11 Chromebook**
+# **Installing Ubuntu on Acer R11 Chromebook**
 
 ---
 
 ## **First off,**
 shut the Chromebook down fully (not just the lid closed) and unplug its charger before you open it. Then  
-youll need to remove the write protect screw from the motherboard. There are several screws on the back that can be romoved with a phillips head screwdriver, youll need a set from a specialty kit most likely,  
-**especially for the actual write protect screw.**
+you'll need to remove the write-protect screw from the motherboard. There are several screws on the back that can be removed with a Phillips head screwdriver, you'll need a set from a specialty kit most likely,  
+**especially for the actual write-protect screw.**
 
 ### **Once you take the back off**
-you'll see a big black screw nearish to the left-center of the motherboard, it'll have an arrow pointing to it. Just take it out and throw it away, theres no point and putting chrome os on it again. If you're not sure what to remove, just google "acer r11 Chromebook write protect screw". Also,  
+you'll see a big black screw nearish to the left-center of the motherboard, it'll have an arrow pointing to it. Just take it out and throw it away, there's no point in putting Chrome OS on it again. If you're not sure what to remove, just google "acer r11 Chromebook write protect screw". Also,  
 **it strips easily, so be careful.**
 
 ---
@@ -46,7 +46,7 @@ agree to the prompt, and you’ll boot into developer mode. When you transition 
 it can take a little while, just be patient.
 
 ### **From now on**, 
-whenever you boot your Chromebook, you’ll see a warning screen. **This is normal.**  
+whenever you boot your Chromebook (until the new firmware below is in), you’ll see a warning screen. **This is normal.**  
 You’ll need to press  
 > **Ctrl+D,**
 
@@ -54,91 +54,76 @@ or wait **30 seconds**  to continue booting.
 
 The warning screen says OS verification is off and offers to turn it back on with the **Space** key (unsure of the exact wording). **Don't press Space**: that switches developer mode off and wipes the Chromebook again.
 
-Once in developer mode, **dont worry about setting up an account,** just skip through and log in under guest.
+Once in developer mode, **don't worry about setting up an account.** You only need ChromeOS long enough to run one script.
 
 ---
 
-## **Now you install your new bios**
-Log in to your wifi and press  
-> **CTRL+ALT+T**
+## **Now you install your new BIOS**
 
-to open a crosh session in your browser.  
+This replaces the Chromebook's own firmware with **MrChromebox's UEFI firmware** (the "Full ROM"), a standard PC-style BIOS that can start Ubuntu from a USB stick and from the Chromebook's own storage. The write-protect screw has to be out for this, which you've already done.
 
-To connect to Wi-Fi as a guest, click the clock in the bottom right corner, click the Wi-Fi icon, pick your network, and type its password. **Ctrl+Alt+T** then opens a browser tab with a `crosh>` prompt (crosh is ChromeOS's own small terminal).
+Older guides point to John Lewis's SeaBIOS script at johnlewis.ie. That site no longer answers. MrChromebox's other kind of firmware, **RW_LEGACY**, isn't offered for the R11 any more either, because the model is past its end-of-life date. The Full ROM is the one that still is.
 
-We're going to use the  **johnlewis BIOS,**  cuz I like it and it's simple and was the best choice at the time. The johnlewis BIOS is a custom version of seaBios
+> **Know the risk first.** Writing new firmware can leave the Chromebook unable to start if it goes wrong partway, and fixing that takes a special clip-on programmer. Keep the charger plugged in the whole time, and don't close the lid or turn it off while the script is working.
 
-Then type  
-> **shell**
+**You'll need:**
+* **The charger,** plugged in.
+* **Your Wi-Fi name and password.** The script downloads the firmware.
+* **A USB stick formatted FAT32,** for a backup copy of the Chromebook's original firmware. The script asks for it, and the backup is your only way back to ChromeOS. Most small sticks come as FAT32. To check one on a Windows PC: open File Explorer (**Windows key + E**), click **This PC**, right-click the stick, choose **Properties**, and look at **File system**. If it says something else, right-click the stick, choose **Format**, set **File system** to **FAT32**, and click **Start** (this erases the stick). Windows offers FAT32 only for sticks up to 32 GB (unsure on every Windows version), so use a small one. Eject it before unplugging, as in **After bootable drive is ready** below.
 
-and hit  
-> **enter**
+### **1. Connect to Wi-Fi**
+On ChromeOS's welcome screens, go as far as the network screen, pick your Wi-Fi, and type its password. You don't need to sign in: once it says it's connected, carry on to step 2 from whatever screen comes next (unsure of the exact screens on your ChromeOS version).
 
-there, Type:
-> **cd;bash <(curl https://johnlewis.ie/flash_cb_fw.sh)**
+### **2. Open the text console**
+Press  
+> **Ctrl + Alt + F2**
 
-Choose the option to  
-> **Modify my Chromebook’s RW_LEGACY slot**
-
-and follow the on-screen instructions.
-
-What these do:
-* `shell` switches crosh into a full Linux command line. It only works in developer mode. **Went well:** the prompt changes from `crosh>` to one ending in `$`. **If it says the command isn't found or isn't allowed:** developer mode isn't on; go back to **Enable Developer Mode**.
-* `cd` moves you to your home folder, and `;` runs the next command after it. `curl https://johnlewis.ie/flash_cb_fw.sh` downloads the firmware script from that address, and `bash <( ... )` runs what it downloads.
-* **Went well:** the script starts and shows a menu with the RW_LEGACY option. Choose it by typing the number or letter shown next to it and pressing **Enter** (unsure how this script labels its choices).
-* **If curl says it could not resolve or connect to the host:** check the Wi-Fi first. If the Chromebook is online and it still fails, the script's site may be offline. MrChromebox's firmware utility (mrchromebox.tech) also installs RW_LEGACY firmware on many Chromebooks, but its steps differ from this guide (unsure whether it covers this model the same way).
-* **The window:** keep the crosh tab open until the script says it's done. Closing it partway through stops the script while it's writing firmware. When it's finished, you can close the tab.
-
----
-
-### **Enable USB boot**
-Pressing  
-> **Ctrl + D**
- 
-at the screen with the red exclamation mark on startup will take you to your **Chrome OS install**, but pressing  
-> **Ctrl + L**
-
-will take you to the **BIOS screen** where you will boot from your USB drive that you either have prepared, or will make after this.
-
----
-
-### **Let’s turn on the Ctrl + L functionality next:**
-
-1. Press:
-   > **Ctrl + D**
-   
-   at the initial startup screen to load Chrome OS.  
-2. Press:
-   > **Ctrl + Alt + F2**
-   
-   at the Chrome OS login screen.  
-
-   Chromebook keyboards have no F keys: **F2** is the **→** (forward arrow) key in the top row, between the back arrow and **Refresh**. The screen turns into a black text console that asks `localhost login:`.
-
-Login using the password:
-> **chronos**  
+Chromebook keyboards have no F keys: **F2** is the **→** (forward arrow) key in the top row, between the back arrow and **Refresh**. The screen turns into a black text console that asks `localhost login:`.
 
 Type `chronos` at the `localhost login:` prompt and press **Enter**. On many Chromebooks that's the user name, and it signs you straight in; if it then asks for a password, type `chronos` again (unsure which your firmware asks for).
+* **Went well:** a prompt ending in `$` (unsure of the exact text before it).
+* **If it says the login is incorrect:** developer mode isn't on; go back to **Enable Developer Mode**.
 
-At the terminal prompt, type:
-> **sudo crossystem dev_boot_usb=1 dev_boot_legacy=1**
+### **3. Download and start the script**
+At the prompt, type this exactly, then press **Enter**:
+> **cd; curl -LOf https://mrchromebox.tech/firmware-util.sh && sudo bash firmware-util.sh**
 
-* `sudo` runs the command as the administrator. `crossystem` changes the Chromebook's firmware settings. `dev_boot_usb=1` allows starting from a USB drive, and `dev_boot_legacy=1` allows **Ctrl + L** to start the BIOS you installed.
-* **Went well:** it prints nothing and goes back to the prompt.
-* **If it prints an error** about a parameter, check the spelling (underscores, no spaces around `=`) and try again. If it says the command isn't found, you're at the login prompt still, not signed in (unsure of the exact error text).
-  
-Power off the Chromebook by typing in: 
-> **sudo poweroff**
+What the parts do:
+* `cd` moves you to your home folder, and `;` runs the next command after it.
+* `curl` downloads the script from that address. `-L` follows the site's redirect to where the file really is, `-O` saves it under its own name (`firmware-util.sh`), and `-f` stops with an error instead of saving an error page. That's a capital **O** (the letter, not zero) and a lowercase **f**.
+* `&&` runs the rest only if the download worked.
+* `sudo bash firmware-util.sh` runs the script as the administrator, which it needs to read and write the firmware. Don't type `sudo su` first: the script says running it as the root user breaks things.
 
-`sudo poweroff` shuts the Chromebook down. The screen goes dark, and that's the end of this text console, so there's nothing to close.
+* **Went well:** after a few seconds, a menu framed in `*` characters, with details about your Chromebook at the top and numbered options below.
+* **If curl says it could not resolve the host:** the Chromebook isn't online. Go back to step 1, then press **Ctrl + Alt + F2** again.
+* **If curl reports a certificate error:** run it again with `-LOfk` in place of `-LOf`. MrChromebox's own instructions give this fix; `k` skips the certificate check.
+* **The window:** this console stays on screen until you power off in step 6. Don't turn the Chromebook off or close the lid while the script is writing.
 
-Now on startup, if you press  
-> **Ctrl + L,**
+### **4. Choose the Full ROM**
+The menu lists options such as `1) Install/Update RW_LEGACY Firmware` and `2) Install/Update UEFI (Full ROM) Firmware`. On the R11, option 1 is greyed out. Type `2` and press **Enter**.
 
-you will get the  
-> **BIOS screen**
+* **If it says** `Hardware write-protect enabled, cannot flash Full ROM firmware.`: the write-protect screw is still in. Power off (step 6), take it out as in **First off**, and start again from step 2.
 
-instead of Chrome OS.
+### **5. Answer its questions**
+The script asks these, in order:
+
+1. A warning that flashing firmware can brick the device and that **flashing Full ROM firmware will remove your ability to run ChromeOS**, then `Do you wish to continue? [y/N]`. Type `y` and press **Enter** to carry on. Anything else, including just **Enter**, goes back to the menu without changing anything.
+2. `NOTE: After flashing UEFI firmware, you will need to install a UEFI-compatible OS; ChromeOS will no longer be bootable.`, then `Press Y to continue or any other key to abort.` Type `y` and press **Enter**. Ubuntu is a UEFI-compatible OS.
+3. `Create a backup copy of your stock firmware?`, then `Create backup now? [Y/n]`. Press **Enter** (or type `y`) to make the backup. Typing `n` skips it, and then there's no way back to ChromeOS.
+4. `Connect the USB/SD device to store the firmware backup and press [Enter] to continue.` Plug in the FAT32 stick, wait a few seconds, and press **Enter**. It's best to have no other USB stick or SD card plugged in.
+5. A list under `Devices available:`, then `Enter the number for the device to be used for firmware backup:`. Type the number next to your stick (it shows the stick's maker and model) and press **Enter**.
+6. `Saving firmware backup as stock-firmware-CYAN-<date>.rom`, then `Firmware backup complete. Remove the USB stick and press [Enter] to continue.` The script has already ejected the stick for you, so take it out now and press **Enter**. Copy that `.rom` file onto your PC later and keep it safe.
+
+Then it downloads and writes the firmware by itself: `Downloading Full ROM firmware`, then `Installing Full ROM firmware (may take up to 90s)`. Don't touch anything while it works.
+
+* **Went well:** `Full ROM firmware successfully installed/updated.`, a note that the first start after flashing can take 30 seconds or more, and `Press [Enter] to return to the main menu.` Press **Enter**.
+* **If it says** `USB backup device failed to mount; cannot proceed. Ensure your USB is FAT32-formatted and try again.`: the stick isn't FAT32. Nothing was written. Format it as above and start again from step 2.
+* **If it says** `An error occurred flashing the Full ROM firmware.`: **don't turn the Chromebook off.** Write down what the screen says and look it up in MrChromebox's [Known Issues](https://docs.mrchromebox.tech/docs/known-issues.html) and [FAQ](https://docs.mrchromebox.tech/docs/faq.html) from another device before you do anything else.
+
+### **6. Power off**
+Back at the menu, the bottom line says `Select a numeric menu option or R to reboot P to poweroff Q to quit`. Type `p` and press **Enter**. The Chromebook turns off, and that's the end of the console, so there's nothing to close.
+
+From now on the Chromebook skips the developer mode warning screen and starts straight into the new firmware. MrChromebox's [Firmware Utility Script](https://docs.mrchromebox.tech/docs/fwscript.html) page explains every option in its menu.
 
 ---
 
@@ -150,18 +135,12 @@ After that, it's time to use or make a live Ubuntu thumb drive, or an operating 
 ### **After bootable drive is ready,**  
 If you made it on a Windows PC, eject it there first: in File Explorer, right-click the drive, choose **Eject**, and wait for **Safe To Remove Hardware** before you unplug it. A **Problem Ejecting USB Mass Storage Device** notice means a program or window still has a file open on it: close it, and eject again.
 
-Turn off your Chromebook, plug it in to a power supply, then turn it back on. Hit  
-> **Ctrl + L**
+Turn off your Chromebook, plug it into its charger, plug in the Ubuntu stick, then turn it on. The first start after the new firmware can show a blank screen for 30 seconds or more; be patient.
 
-again, then  
-> **esc**
-
-and select the USB stick name. After, it might take a second to load but just follow the install prompts. I used  
-> **RW_LEGACY**
-
-I believe, but once the install is finished, turn off your Chromebook and unplug your thumbdrive.
-
-* The BIOS screen shows a line asking you to press **ESC** for the boot menu. The menu is a numbered list of drives: press the number next to the line with your USB stick's brand or model name (unsure of the exact text).
+* A boot screen with the coreboot logo (a brown hare) appears, with a prompt to press **ESC** (unsure of the exact wording). Press **Esc** while it shows.
+* That opens the firmware's main menu. Use the arrow keys to pick **Boot Menu**, and press **Enter**.
+* The **Boot Menu** lists the drives. Pick the line with your USB stick's name and press **Enter**. It might take a second to load, but then just follow the install prompts.
+* **If the stick isn't in the list:** press **Esc** to go back to the main menu, unplug the stick and plug it back in, wait about 3 seconds, and open **Boot Menu** again. If it's still missing, try the other USB port or another stick.
 * Leave the stick plugged in the whole time you're installing. It's only safe to pull out once the Chromebook is off, so there's nothing to eject.
 
 **Ubuntu's installer questions (Ubuntu 24.04 and later), in order.** Other versions and other Linux options ask much the same things in their own words (unsure of the exact order on each version):
@@ -181,23 +160,15 @@ I believe, but once the install is finished, turn off your Chromebook and unplug
 | **Select your timezone** | Your area. It sets the clock. |
 | **Review your choices** | Check it lists the internal storage, then click **Install**. |
 
-When it says Ubuntu is installed, turn the Chromebook off and take the stick out, as above. If you click its **Restart now** button instead, a black screen asks you to remove the installation medium and press **Enter** (unsure of the exact wording): take the stick out, press **Enter**, and it restarts to the warning screen below.
+When it says Ubuntu is installed, turn the Chromebook off and take the stick out. If you click its **Restart now** button instead, a black screen asks you to remove the installation medium and press **Enter** (unsure of the exact wording): take the stick out, press **Enter**, and it restarts.
 
-And now when you turn it back on it'll be on that warning screen again, but just hit  
-> **Ctrl + L, esc,**
-
-then select the internal storage and it'll boot into your Ubuntu install.
-
-The internal storage is the line in that numbered list that isn't your USB stick, often named for the built-in storage chip, such as eMMC (unsure of the exact text). Press its number.
-
-You’ll have to do this every time unless you get another bios or modify it for a fast boot, or just wait 30 seconds for it to power on by itself. 
-### **It'll beep a few times when you just let it boot on its own, that's normal.**
+And now when you turn it on, it starts straight into Ubuntu: no warning screen and no keys to press. If it ever stops at the hare screen or can't find Ubuntu, press **Esc** at the hare screen, open **Boot Menu**, and pick the internal storage, the line that isn't a USB stick, often named for the built-in eMMC storage chip (unsure of the exact text).
 
 ---
 
 # **Congrats, you should have a working ex-chromebook linux machine!**
 
 # **!!! Known issues !!!**
-- There is a problem with video playback, likely an imncompatible driver or something. The audio will screech, and the video will cut out randomly whether its on a browser or now.
+- There is a problem with video playback, likely an incompatible driver or something. The audio will screech, and the video will cut out randomly whether it's in a browser or not.
 - **The function keys will likely need mapping**
-- Touch screen isnt perfect
+- Touch screen isn't perfect
